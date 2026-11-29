@@ -1,0 +1,28 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-pacsearch"
+kind = "package_manager"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-pacsearch"
+license = "GPL-3.0-or-later"
+description = "Enhanced package search with pretty output. Search by name, description, or files with colorized results. Inspired by Arch Linux pacsearch."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["package_manager"]
+depends_on = ["sigmaos-pacman"]
+
+[maturity]
+status = "Stable"
+test_evidence = "Shell script syntax validated"
+next_milestone = "Integration with sigmaos-pm dispatcher"
+
+# ---
