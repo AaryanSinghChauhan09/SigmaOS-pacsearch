@@ -20,40 +20,8 @@ Enhanced package search with pretty output. Inspired by Arch Linux `pacsearch` f
 ./tools-sigmaos.sh install
 ```
 
-## Usage
+## Commands
 
-```bash
-# Basic search
-sigmaos-pacsearch firefox
+`sigmaos-pacsearch` — Package search tool.
 
-# Detailed information
-sigmaos-pacsearch --info firefox
-
-# Search descriptions
-sigmaos-pacsearch --desc "web browser"
-
-# Search files
-sigmaos-pacsearch --files /usr/bin/python
-
-# Search all repositories with color
-sigmaos-pacsearch --all --color chromium
-```
-
-## Options
-
-| Option | Description |
-|--------|-------------|
-| `-i, --info` | Show detailed package information |
-| `-d, --desc` | Search in package descriptions |
-| `-f, --files` | Search in package files |
-| `-a, --all` | Search in all repositories |
-| `-c, --color` | Colorize output |
-| `-n, --no-color` | Disable color output |
-| `-v, --verbose` | Verbose output |
-| `-h, --help` | Show this help |
-
-## See Also
-
-- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) - Pacman wrapper
-- [SigmaOS-pkg-solver](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-solver) - Package solver
-- [SigmaOS-pacman-contrib](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-contrib) - pacman-contrib utilities
+- `search/info/files/update`
