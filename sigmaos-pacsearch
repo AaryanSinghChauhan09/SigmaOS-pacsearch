@@ -158,14 +158,39 @@ if [[ "$COLOR" == false ]]; then
     BOLD=""
 fi
 
-# Search function: prefer pacman when present, fall back to the
-# SigmaOS package database.
+# Search function: prefer sigmaos-pacman (native SigmaOS backend),
+# then system pacman, then the SigmaOS package database fallback.
+USE_SIGMAOS=false
 USE_PACMAN=false
-command -v pacman >/dev/null 2>&1 && USE_PACMAN=true
+command -v sigmaos-pacman >/dev/null 2>&1 && USE_SIGMAOS=true
+if [[ "$USE_SIGMAOS" == false ]]; then
+    command -v pacman >/dev/null 2>&1 && USE_PACMAN=true
+fi
+
+# sigmaos-pacman prints "name version (repo)"; emit pacman -Ss-style
+# "repo/name version" lines so format_output renders them identically.
+sigmaos_search_lines() {
+    local query="$1" type="${2:-name}"
+    if [[ "$type" == "files" ]]; then
+        sigmaos-pacman owns "$query" 2>/dev/null | \
+            awk -v q="$query" '{gsub(/[()]/,""); print $1 "/" $2, q}'
+        return
+    fi
+    sigmaos-pacman search "$query" 2>/dev/null | head -20 | \
+        awk '{repo=$3; gsub(/[()]/,"",repo); print (repo==""?"":repo"/") $1, $2}'
+}
 
 search_packages() {
     local query="$1"
     local search_type="$2"
+
+    if [[ "$USE_SIGMAOS" == true ]]; then
+        case "$search_type" in
+            files) sigmaos_search_lines "$query" "files" ;;
+            *)     sigmaos_search_lines "$query" ;;
+        esac
+        return
+    fi
 
     if [[ "$USE_PACMAN" == false ]]; then
         case "$search_type" in
@@ -212,6 +237,21 @@ if [[ "$INFO_MODE" == true ]]; then
     # Show detailed info for each matching package
     info "Searching for: $QUERY"
     echo ""
+
+    if [[ "$USE_SIGMAOS" == true ]]; then
+        # sigmaos-pacman info prints key: value fields directly
+        PACKAGES=$(sigmaos_search_lines "$QUERY" | awk '{print $1}' | sed 's|.*/||' | sort -u | head -10)
+        if [[ -z "$PACKAGES" ]]; then
+            warn "No packages found matching: $QUERY"
+            exit 0
+        fi
+        for pkg in $PACKAGES; do
+            echo -e "${BOLD}${CYAN}=== $pkg ===${RESET}"
+            sigmaos-pacman info "$pkg" 2>/dev/null | head -15
+            echo ""
+        done
+        exit 0
+    fi
 
     if [[ "$USE_PACMAN" == false ]]; then
         # DB fallback: print full records for name matches
