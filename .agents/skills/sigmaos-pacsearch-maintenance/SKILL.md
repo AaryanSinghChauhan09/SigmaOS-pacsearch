@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pacsearch-maintenance
-description: Maintain SigmaOS-pacsearch (sigmaos): Enhanced package search with pretty output. Search by name, description, or files with colorized results. Inspired by Arch Linux pacsearch.
+description: "Maintain SigmaOS-pacsearch (sigmaos): Enhanced package search with pretty output. Search by name, description, or files with colorized results. Inspired by Arch Linux pacsearch."
 ---
 
 # SigmaOS-pacsearch Maintenance & Parity Skill
