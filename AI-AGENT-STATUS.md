@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-pacsearch
 - **Description:** Enhanced package search with pretty output. Search by name, description, or files with colorized results. Inspired by Arch Linux pacsearch.
-- **Implementation:** Rust — 1 source file(s), ~50 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-pacsearch`
-- **Language:** rust · **Maturity:** Stable
+- **Implementation:** 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-pacsearch`
+- **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** fix: normalize depends_on entries to fleet repo names (2026-12-22)
+- **Last commit:** chore(manifest): backfill language field (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
